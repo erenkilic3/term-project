@@ -5,10 +5,10 @@ An interactive data science and machine learning web application built with **St
 ## Author & Links
 
 - **Name:** Eren Kılıç
-- **Student Number:** `[UPDATE WITH YOUR STUDENT NUMBER]`
+- **Student Number:** 0515240019
 - **Course:** Programming for Data Science — Term Project
 - **GitHub Repository:** https://github.com/erenkilic3/term-project
-- **Live Streamlit App:** `[UPDATE AFTER DEPLOYING ON STREAMLIT COMMUNITY CLOUD]`
+- **Live Streamlit App:** https://term-project-ebjcw8pkiysf77rpmj58vc.streamlit.app
 
 ---
 
