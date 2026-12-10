@@ -663,10 +663,16 @@ with tab2:
             key="scatter_x",
         )
     with sc_ctrl2:
+        # Exclude the X variable so the same column cannot be plotted on both axes
+        # (selecting it twice would create a duplicate column and crash seaborn).
+        y_options = [c for c in NUMERIC_COLS if c != scatter_x]
+        if st.session_state.get("scatter_y") not in y_options:
+            st.session_state["scatter_y"] = (
+                "PageValues" if "PageValues" in y_options else y_options[0]
+            )
         scatter_y = st.selectbox(
             "Y-axis variable",
-            options=NUMERIC_COLS,
-            index=NUMERIC_COLS.index("PageValues"),
+            options=y_options,
             key="scatter_y",
         )
     with sc_ctrl3:
@@ -936,7 +942,13 @@ with tab3:
         st.dataframe(missing_df, hide_index=True, width="stretch", height=250)
 
     with mv_col2:
-        dup_count = int(df.duplicated().sum())
+        dup_rows = df[df.duplicated()]
+        dup_count = len(dup_rows)
+        dup_pct = dup_count / len(df) * 100.0
+        dup_pr_counts = dup_rows["ProductRelated"].value_counts().sort_index()
+        dup_pr_text = ", ".join(
+            f"{cnt} with `ProductRelated = {val}`" for val, cnt in dup_pr_counts.items()
+        )
         st.success(
             "**Missing Value Finding:** There are **0 missing values** across all 12,330 rows and "
             "18 columns. Therefore, missing value imputation (`SimpleImputer`) is **not required** "
@@ -945,9 +957,10 @@ with tab3:
         st.markdown(
             f"""
             **Duplicate Row Check:** We also inspected exact duplicates and found **{dup_count} repeated
-            row patterns** (~1.01% of rows). Inspection reveals that 100% of these duplicates are
-            immediate single-page bounced sessions (`ProductRelated = 1`, `Duration = 0`,
-            `BounceRates = 0.2`, `ExitRates = 0.2`, `PageValues = 0`, `Revenue = False`). Because the
+            row patterns** (~{dup_pct:.2f}% of rows). Inspection reveals that all of these duplicates are
+            immediate bounced sessions with only one or two product pages ({dup_pr_text}),
+            `Duration = 0`, `BounceRates = 0.2`, `ExitRates = 0.2`, `PageValues = 0` and
+            `Revenue = False`. Because the
             UCI dataset records distinct visitors over a year, different visitors who bounce immediately
             on the same browser/OS naturally produce identical feature rows; we therefore **keep** them
             to preserve true bounce-rate frequencies.
