@@ -97,6 +97,7 @@ term-project/
 
 In accordance with the course academic integrity guidelines:
 
-- **AI Tool Used:** Google Gemini (Antigravity coding assistant).
+- **AI Tools Used:** Google Gemini (Antigravity coding assistant) and Claude (Anthropic, via Claude Code).
 - **Parts Assisted:** Structuring the 6-tab Streamlit layout in `app.py`, writing clean scikit-learn `ColumnTransformer`/`Pipeline` code to ensure leakage-free pre-processing, drafting visualization helper code, and formatting documentation in `README.md`.
-- **Verification & Ownership:** All dataset exploration metrics, pre-processing decisions (including the scale check and duplicate audit), feature importance rankings, and model evaluation metrics were verified by running the application locally against `data/online_shoppers_intention.csv`, testing every tab and prediction preset in the browser, and reviewing all code to ensure full understanding of every step.
+- **Claude's Role:** Auditing the finished app against the project instructions, fixing a Tab 2 crash that occurred when the same variable was selected for both scatter-plot axes, and correcting the duplicate-row note in Tab 3 so it is computed from the data.
+- **Verification & Ownership:** All dataset exploration metrics, pre-processing decisions (including the scale check and duplicate audit), feature importance rankings, and model evaluation metrics were verified by running the application locally against `data/online_shoppers_intention.csv`, testing every tab and prediction preset in the browser (including the fixed scatter plot after Claude's changes), and reviewing all code to ensure full understanding of every step.
