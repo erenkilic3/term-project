@@ -8,7 +8,7 @@ An interactive data science and machine learning web application built with **St
 - **Student Number:** 0515240019
 - **Course:** Programming for Data Science — Term Project
 - **GitHub Repository:** https://github.com/erenkilic3/term-project
-- **Live Streamlit App:** https://term-project-ebjcw8pkiysf77rpmj58vc.streamlit.app
+- **Live Streamlit App:** https://erenkilic3.streamlit.app
 
 ---
 
